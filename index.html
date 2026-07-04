@@ -43,33 +43,6 @@
             box-shadow: inset 0 0 100px rgba(0, 242, 254, 0.15);
         }
 
-        /* --- CONTINUOUS FLOATING TOP MUSIC PLAYER --- */
-        #music-control-panel {
-            position: fixed;
-            top: 15px;
-            right: 15px;
-            z-index: 1000;
-            background: linear-gradient(135deg, rgba(255, 0, 128, 0.2), rgba(0, 242, 254, 0.2));
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 2px solid #00f2fe;
-            color: #ffffff;
-            padding: 10px 20px;
-            border-radius: 50px;
-            cursor: pointer;
-            font-size: 0.75rem;
-            font-weight: 800;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4), inset 0 0 10px rgba(0, 242, 254, 0.2);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        #music-control-panel:hover {
-            box-shadow: 0 0 35px rgba(255, 0, 128, 0.8), inset 0 0 15px rgba(255, 0, 128, 0.4);
-            border-color: #ff0080;
-            transform: scale(1.06);
-        }
-
         /* --- SYSTEM SCREEN CORE ARCHITECTURE --- */
         .stage-deck {
             position: absolute;
@@ -175,7 +148,7 @@
             width: 280px;
             height: 450px;
             max-width: 100%;
-            max-height: 55vh; /* Prevents push-outs on short displays */
+            max-height: 55vh;
             background: #000;
             border-radius: 20px;
             border: 4px solid #1f1235;
@@ -267,11 +240,10 @@
             padding: 10px;
             border-radius: 4px;
             text-align: center;
-            font-size: 1rem;
             letter-spacing: 1px;
             outline: none;
             margin-bottom: 8px;
-            font-size: 16px; /* Prevents iOS from zooming in unexpectedly */
+            font-size: 16px;
         }
 
         .cyber-input-field:focus {
@@ -448,12 +420,6 @@
 </head>
 <body>
 
-    <!-- PERSISTENT BACKGROUND AUDIO COMPONENT -->
-    <audio id="bg-music" loop playsinline>
-        <source src="song.mp3" type="audio/mpeg">
-    </audio>
-    <div id="music-control-panel" onclick="togglePlaybackEngine()">🎵 ENGAGE SOUND</div>
-
     <canvas id="stage-canvas"></canvas>
     <div id="neon-glow-overlay"></div>
     <div id="strobe-flash"></div>
@@ -492,7 +458,8 @@
 
             </div>
 
-            <video id="dance-stream" class="monitor-video-feed" loop muted playsinline>
+            <!-- Muted status removed so native audio plays seamlessly upon verification -->
+            <video id="dance-stream" class="monitor-video-feed" loop playsinline>
                 <source src="ellie_dancing.mp4" type="video/mp4">
             </video>
         </div>
@@ -524,13 +491,13 @@
                 <div class="matrix-lbl">Best Friend Rating</div>
             </div>
         </div>
-        <button class="cyber-action-btn" onclick="shiftDeck('scratch-deck')">finyilia hapa</button>
+        <button class="cyber-action-btn" onclick="shiftDeck('scratch-deck')">Finylia hapa</button>
     </section>
 
     <!-- GOLDEN VINYL RECORD SCRATCH REVEAL -->
     <section id="scratch-deck" class="stage-deck">
-        <h2 class="neon-title" style="font-size: 2rem; margin-bottom: 5px;">Scratch scratch Hio circle</h2>
-        <p style="font-size: 0.85rem; color: #00f2fe; margin-bottom: 20px;"></p>
+        <h2 class="neon-title" style="font-size: 2rem; margin-bottom: 5px;">Scratch scratch hio circle</h2>
+        <p style="font-size: 0.85rem; color: #00f2fe; margin-bottom: 20px;">Swipe clean the custom disc surface to print the designation badge!</p>
         
         <div class="vinyl-deck-container">
             <div class="vinyl-hidden-badge">
@@ -547,14 +514,14 @@
     <section id="celebration-deck" class="stage-deck">
         <h1 class="neon-title" style="font-size: 3.5rem; margin-bottom: 5px;">CORE VIBE!</h1>
         <p style="font-size: 1.1rem; color: #00f2fe; text-shadow: 0 0 10px rgba(0,242,254,0.5); font-weight: bold; margin-bottom: 30px;">Best Friend Ever. End of Conversation.</p>
-        <button class="cyber-action-btn" onclick="shiftDeck('credits-deck')">finyilia hapa🎬</button>
+        <button class="cyber-action-btn" onclick="shiftDeck('credits-deck')">Finyilia hapa 🎬</button>
     </section>
 
     <!-- DYNAMIC SOUNDSTAGE RETRO CREDITS -->
     <section id="credits-deck" class="stage-deck">
         <div class="production-credits-scroller">
             <div class="credits-crawl">
-                <h2 class="neon-title" style="font-size: 2rem; margin-bottom: 40px;">Show Log Production</h2>
+                <h2 class="neon-title" style="font-size: 2rem; margin-bottom: 40px;">finyilia hapa</h2>
 
                 <div class="role-title">Lead On-Stage Talent</div>
                 <div class="role-holder">Ellie</div>
@@ -584,22 +551,6 @@
     <script>
         // --- SECURE CONTROL VARIABLES ---
         let videoUnlocked = false;
-        let audioRunning = false;
-
-        // --- MULTI-TRACK PERSISTENT AUDIO PLAYER CONTROLS ---
-        function togglePlaybackEngine() {
-            const track = document.getElementById('bg-music');
-            const interfaceBtn = document.getElementById('music-control-panel');
-            if (audioRunning) {
-                track.pause();
-                interfaceBtn.innerText = "🎵 ENGAGE SOUND";
-                audioRunning = false;
-            } else {
-                track.play().catch(e => console.log("System deferment encountered."));
-                interfaceBtn.innerText = "⏸ MUTE SOUND";
-                audioRunning = true;
-            }
-        }
 
         // --- STROBE REACTION ENGINE ---
         function runStrobePulse() {
@@ -755,9 +706,8 @@
         window.addEventListener('resize', adaptScreenDimensions);
         adaptScreenDimensions();
 
-        // Optimized touch movement particle tracker for mobile
         const trackMovement = (clientX, clientY) => {
-            if(activeSparks.length > 60) return; // Cap mobile spark generation to maintain smooth 60fps
+            if(activeSparks.length > 60) return; 
             activeSparks.push({
                 x: clientX, 
                 y: clientY,
